@@ -11,7 +11,12 @@ import Toast from "@/components/Shared/Toast";
 import React from "react";
 import { Navigation } from "@/components/navigation";
 import { Footer } from "@/components/footer";
-import { Card, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
+import {
+  Card,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
 interface RegisterFormData {
@@ -31,9 +36,14 @@ const CreateAccount: React.FC = () => {
     confirmPassword: "",
   });
 
-  const [errors, setErrors] = useState<Partial<Record<keyof RegisterFormData, boolean>>>({});
+  const [errors, setErrors] = useState<
+    Partial<Record<keyof RegisterFormData, boolean>>
+  >({});
   const [loading, setLoading] = useState<boolean>(false);
-  const [toast, setToast] = useState<{ msg: string; severity: "success" | "error" }>({ msg: "", severity: "success" });
+  const [toast, setToast] = useState<{
+    msg: string;
+    severity: "success" | "error";
+  }>({ msg: "", severity: "success" });
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
@@ -95,7 +105,10 @@ const CreateAccount: React.FC = () => {
       if (error) {
         setToast({ msg: error, severity: "error" });
       } else {
-        setToast({ msg: "Account created successfully! Redirecting...", severity: "success" });
+        setToast({
+          msg: "Account created successfully! Redirecting...",
+          severity: "success",
+        });
         setTimeout(() => {
           router.push("/login");
         }, 1500);
@@ -117,24 +130,43 @@ const CreateAccount: React.FC = () => {
       <main className="flex-1">
         <section className="container mx-auto max-w-7xl px-4 py-20">
           <div className="mx-auto max-w-md">
-            {toast.msg && <Toast msg={toast.msg} setMsg={() => setToast({ ...toast, msg: "" })} severity={toast.severity} />}
+            {toast.msg && (
+              <Toast
+                msg={toast.msg}
+                setMsg={() => setToast({ ...toast, msg: "" })}
+                severity={toast.severity}
+              />
+            )}
 
             <Card className="p-6">
               <CardHeader>
                 {logoText ? (
-                  <h1 className="text-2xl font-semibold text-center">{logoText}</h1>
+                  <h1 className="text-2xl font-semibold text-center">
+                    {logoText}
+                  </h1>
                 ) : (
                   logoImage && (
                     <div className="flex justify-center">
-                      <Image src={logoImage} width={100} height={100} alt="logo" />
+                      <Image
+                        src={logoImage}
+                        width={100}
+                        height={100}
+                        alt="logo"
+                      />
                     </div>
                   )
                 )}
-                <CardTitle className="mt-4 text-center">Create your account</CardTitle>
-                <CardDescription className="text-center">Enter your details to get started</CardDescription>
+                <CardTitle className="mt-4 text-center">
+                  Create your account
+                </CardTitle>
+                <CardDescription className="text-center">
+                  Enter your details to get started
+                </CardDescription>
               </CardHeader>
 
-              <form onSubmit={handleRegister} className="mt-6 flex flex-col gap-4">
+              <form
+                onSubmit={handleRegister}
+                className="mt-6 flex flex-col gap-4">
                 <input
                   type="text"
                   name="name"
@@ -176,7 +208,12 @@ const CreateAccount: React.FC = () => {
                 </Button>
 
                 <div className="text-center text-sm text-muted-foreground">
-                  Already have an account? <Link href="/login" className="font-semibold text-primary hover:underline">Log In</Link>
+                  Already have an account?{" "}
+                  <Link
+                    href="/login"
+                    className="font-semibold text-primary hover:underline">
+                    Log In
+                  </Link>
                 </div>
               </form>
             </Card>

@@ -72,7 +72,10 @@ export default async function RootLayout({ children }) {
       suppressHydrationWarning>
       <head>
         <link rel="icon" type="image/x-icon" href="/fav.svg"></link>
-        <link rel="icon" type="image/x-icon" href={process.env.favicon}></link>
+        <link
+          rel="icon"
+          type="image/x-icon"
+          href={process.env.NEXT_PUBLIC_FAVICON}></link>
       </head>
       <body className="bg-background">
         <Providers session={session}>

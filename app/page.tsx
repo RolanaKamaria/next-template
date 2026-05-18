@@ -43,7 +43,7 @@ export default function HomePage() {
         <section className="container mx-auto max-w-7xl px-4 py-24 md:py-32">
           <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <div className="mb-4 inline-flex items-center rounded-full border border-border bg-muted px-3 py-1 text-sm">
-              🚀 Your Next.js Starter Template
+               Your Next.js Starter Template
             </div>
             <h1 className="mb-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
               Build faster with a{" "}
@@ -59,8 +59,8 @@ export default function HomePage() {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Button>
 
-              <Button variant="outline" size="lg">
-                View on GitHub
+              <Button asChild variant="outline" size="lg">
+                <a href="https://github.com/RolanaKamaria/next-template.git" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center">View on GitHub</a>
               </Button>
 
               <Button asChild variant="ghost" size="lg">

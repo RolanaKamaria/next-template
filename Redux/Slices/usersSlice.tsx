@@ -101,9 +101,6 @@ export const usersState = createSelector(
 
 export default usersSlice.reducer;
 
-// --- Async Actions (Thunks) ---
-// We use 'any' for session here, but you should import your Session type from 'next-auth'
-
 export const fetchList =
   (
     session: any, // Replace 'any' with your Session type
@@ -117,7 +114,7 @@ export const fetchList =
       users: User[];
       total_pages: number;
     }>(
-      `/admin/user/all?page=${page}${search ? "&search=" + search : ""}`,
+      `/apiUrl?page=${page}${search ? "&search=" + search : ""}`,
       null,
       { next: { tags: ["users"] } },
       true,

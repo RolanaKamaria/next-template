@@ -117,12 +117,7 @@ const Table: React.FC<TableProps> = ({
         } catch (e) {
           console.error("Failed to parse visibility settings", e);
         }
-      } else if (
-        path === "/admin/clientlosspreventions" ||
-        path === "/admin/losspreventions" ||
-        path === "/admin/spotchecks" ||
-        path === "/admin/clientinsights"
-      ) {
+      } else if (path === "/contact") {
         const columnsToHide = ["company", "method", "shift", "description"];
         const defaultVisibility: Record<string, boolean> = {};
 
